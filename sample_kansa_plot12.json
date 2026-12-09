@@ -1,0 +1,389 @@
+{
+  "case_id": "sample_kansa_plot12",
+  "title": "Plot No.12 Tirupati Bunglows – Raval Amishaben Himanshukumar",
+  "updated_at": "2026-12-08 14:28",
+  "meta": {
+    "purpose": "Find Out Fair Market Value",
+    "inspection_date": "03/10/2026",
+    "valuation_date": "04/12/2026"
+  },
+  "valuer": {
+    "name": "Dilip A Patel",
+    "reg_no": "CAT-I/543",
+    "place": "Vijapur"
+  },
+  "bank": {
+    "addressee": "The Manager",
+    "bank_name": "Union Bank Of India",
+    "branch_name": "Visnagar Branch,",
+    "restriction_name": "Bank of india"
+  },
+  "owner": {
+    "names": "Rutvij Patel",
+    "ownership_type": "Sole Ownership",
+    "phone": "992787784",
+    "address": ""
+  },
+  "property": {
+    "short_title": "Residential Bungalow",
+    "brief_description": "RCC Framed Residential Building (GF+FF)",
+    "tenure": "Free Hold (However please refer TSR)"
+  },
+  "documents": {
+    "sale_deed": "22321",
+    "na_order": "NA Approved Layout",
+    "construction_permission": "Approved by Vijapur Nagarpalika",
+    "bu_permission": "a-11 rv bunglows",
+    "other_docs": "NA Plan & Order, Sale Deed, Banakhat Copy"
+  },
+  "location": {
+    "plot_no": "A-11",
+    "society_name": "bungloa",
+    "survey_no": "331",
+    "nearby_landmark": "",
+    "road_name": "",
+    "door_no": "NA",
+    "village": "Vijapur",
+    "taluka": "Vijapur",
+    "district": "Mehsana (N.G.)",
+    "district_short": "Mehsana",
+    "pincode": "382870",
+    "city_town": "Vijapur",
+    "plot_survey_label": "Plot No. 12, Revenue Survey No. 421/Paiki",
+    "full_address_override": "A-11 , rv bunglows , manipura road , vijapur",
+    "is_residential": "Yes",
+    "is_commercial": "NA",
+    "is_industrial": "NA"
+  },
+  "site": {
+    "area_unit": "sq.mt",
+    "deed_area": 166.05,
+    "actual_area": 166.05,
+    "coords_lat": 23.709694,
+    "coords_lon": 72.535667,
+    "coords_dms": "23°42'34.9\"N 72°32'08.4\"E",
+    "coords_decimal": "23.709694, 72.535667",
+    "occupation": "Owner Occupied",
+    "class_income": "Middle",
+    "class_urban": "Semi Urban",
+    "local_body": "Vijapur Nagarpalika",
+    "govt_enactments": "No",
+    "agri_conversion": "No (NA Land)",
+    "boundaries_deed": {
+      "north": "Plot No. 11",
+      "south": "3.00 Mt Margin then R.S. No. 423",
+      "east": "2.25 Mt Margin then Plot No. 05",
+      "west": "6.09 Mt Wide Internal Road"
+    },
+    "boundaries_actual": {
+      "north": "Plot No. 11",
+      "south": "3.00 Mt Margin then R.S. No. 423",
+      "east": "2.25 Mt Margin then Plot No. 05",
+      "west": "6.09 Mt Wide Internal Road"
+    },
+    "locality_class": "Middle Class",
+    "surrounding_dev": "Developed Residential Area",
+    "flooding": "Nil",
+    "civic_amenities": "All Amenities Near By",
+    "topography": "Levelled",
+    "shape": "Rectangular",
+    "use_type": "Residential Building",
+    "usage_restriction": "No Use Except Residential Use",
+    "layout_approved": "NA Approved Layout",
+    "plot_position": "Intermittent Plot",
+    "road_facilities": "Yes",
+    "road_type": "221",
+    "road_width": 6.09,
+    "road_width_unit": "mt",
+    "land_locked": "No",
+    "water_supply": "By Nagarpalika",
+    "sewerage": "Underground / Private Sewer",
+    "power_supply": "Yes",
+    "advantage_1": "Well connected residential locality in Vijapur",
+    "advantage_2": "Schools, hospital, bus stand and market nearby",
+    "special_remarks_yn": "No",
+    "remark_1": "No Threat Is Found",
+    "remark_2": "Not notified for acquisition"
+  },
+  "part_a": {
+    "north_south_dim": "As Per Document",
+    "east_west_dim": "As Per Document",
+    "market_deals_note": "21"
+  },
+  "building": {
+    "has_building": true,
+    "type_of_building": "Residential Building",
+    "construction_type": "RCC Framed Structure",
+    "construction_year": 1999,
+    "total_life_years": 70,
+    "future_life_override": "",
+    "floors_short": "GF+FF",
+    "floors_height_desc": "GF + FF, approx. 3.00 Mt each floor",
+    "roof_height_mt": 3,
+    "plinth_unit": "sq.mt",
+    "gf_area": 73.98,
+    "ff_area": 24.63,
+    "sf_area": 0,
+    "other_area": 0,
+    "ext_condition": "Good",
+    "int_condition": "Good",
+    "plan_date_validity": "Approved Building Plan",
+    "plan_authority": "Vijapur Nagarpalika",
+    "plan_verified": "Yes",
+    "plan_comments": "No"
+  },
+  "specs": {
+    "foundation": {
+      "gf": "RCC Column Footing",
+      "ff": "RCC Columns"
+    },
+    "basement": {
+      "gf": "NO",
+      "ff": "NO"
+    },
+    "superstructure": {
+      "gf": "RCC Frame & Brick Masonry",
+      "ff": "RCC Frame & Brick Masonry"
+    },
+    "joinery": {
+      "gf": "Wooden Frame & Flush Door / Aluminium Windows",
+      "ff": "Wooden Frame & Flush Door / Aluminium Windows"
+    },
+    "rcc_works": {
+      "gf": "RCC Column, Beam & Slab",
+      "ff": "RCC Column, Beam & Slab"
+    },
+    "plastering": {
+      "gf": "Both Side Cement Plaster",
+      "ff": "Both Side Cement Plaster"
+    },
+    "flooring": {
+      "gf": "Vitrified Tiles",
+      "ff": "Vitrified Tiles"
+    },
+    "special_finish": {
+      "gf": "Granite Kitchen Platform, Glazed Dado",
+      "ff": "Normal"
+    },
+    "roofing": {
+      "gf": "RCC Slab with Weather Proofing",
+      "ff": "RCC Slab with Weather Proofing"
+    },
+    "drainage": {
+      "gf": "Underground Sewer",
+      "ff": "Underground Sewer"
+    },
+    "compound_height": {
+      "gf": "5.00 Ft Approx",
+      "ff": ""
+    },
+    "compound_length": {
+      "gf": "As Per Site",
+      "ff": ""
+    },
+    "compound_type": {
+      "gf": "Brick Masonry Compound Wall with MS Gate",
+      "ff": ""
+    },
+    "wiring_type": {
+      "gf": "Concealed Copper Wiring",
+      "ff": "Concealed Copper Wiring"
+    },
+    "fittings_class": {
+      "gf": "Ordinary / Standard",
+      "ff": "Ordinary / Standard"
+    },
+    "light_points": {
+      "gf": "Adequate",
+      "ff": "Adequate"
+    },
+    "fan_points": {
+      "gf": "Adequate",
+      "ff": "Adequate"
+    },
+    "plug_points": {
+      "gf": "Adequate",
+      "ff": "Adequate"
+    },
+    "elec_other": {
+      "gf": "MCB / AC Points",
+      "ff": "MCB / AC Points"
+    },
+    "plumbing_header": {
+      "gf": "Concealed",
+      "ff": "Concealed"
+    },
+    "water_closets": {
+      "gf": "2 Nos. (Western/Indian)",
+      "ff": ""
+    },
+    "wash_basins": {
+      "gf": "2 Nos.",
+      "ff": "1 No."
+    },
+    "urinals": {
+      "gf": "1",
+      "ff": "1"
+    },
+    "bath_tubs": {
+      "gf": "1",
+      "ff": "1"
+    },
+    "water_meter_taps": {
+      "gf": "Standard Brass/CP Fittings",
+      "ff": "Standard Brass/CP Fittings"
+    },
+    "other_fixtures": {
+      "gf": "Overhead PVC Water Tank on Terrace",
+      "ff": ""
+    }
+  },
+  "part_c": {
+    "portico": {
+      "amount": 0,
+      "note": ""
+    },
+    "ornamental_door": {
+      "amount": 0,
+      "note": ""
+    },
+    "verandah_grills": {
+      "amount": 0,
+      "note": ""
+    },
+    "overhead_tank": {
+      "amount": 0,
+      "note": ""
+    },
+    "gates_shed": {
+      "amount": 0,
+      "note": ""
+    }
+  },
+  "part_d": {
+    "wardrobes": {
+      "amount": 0,
+      "note": ""
+    },
+    "glazed_tiles": {
+      "amount": 0,
+      "note": ""
+    },
+    "sinks_bathtub": {
+      "amount": 0,
+      "note": ""
+    },
+    "marble_flooring": {
+      "amount": 0,
+      "note": ""
+    },
+    "interior_decor": {
+      "amount": 300000,
+      "note": "Fixed Furniture, L.S."
+    },
+    "elevation_works": {
+      "amount": 0,
+      "note": ""
+    },
+    "paneling": {
+      "amount": 0,
+      "note": ""
+    },
+    "aluminum_works": {
+      "amount": 0,
+      "note": ""
+    },
+    "handrails": {
+      "amount": 0,
+      "note": ""
+    },
+    "false_ceiling": {
+      "amount": 0,
+      "note": ""
+    }
+  },
+  "part_e": {
+    "separate_toilet": {
+      "amount": 0,
+      "note": ""
+    },
+    "lumber_room": {
+      "amount": 0,
+      "note": ""
+    },
+    "water_tank_sump": {
+      "amount": 0,
+      "note": ""
+    },
+    "trees_gardening": {
+      "amount": 0,
+      "note": ""
+    }
+  },
+  "part_f": {
+    "water_supply": {
+      "amount": 0,
+      "note": ""
+    },
+    "drainage": {
+      "amount": 0,
+      "note": ""
+    },
+    "compound_wall": {
+      "amount": 150000,
+      "note": ""
+    },
+    "cb_deposits": {
+      "amount": 0,
+      "note": ""
+    },
+    "pavement": {
+      "amount": 0,
+      "note": ""
+    },
+    "parking_shed": {
+      "amount": 0,
+      "note": ""
+    }
+  },
+  "valuation": {
+    "adopted_land_rate": 123,
+    "jantri_land_base_rate": 23,
+    "jantri_land_multiplier": 2,
+    "jantri_bldg_rate": 14850,
+    "jantri_dep_per_year": 1.2,
+    "jantri_bldg_dep_pct_override": "",
+    "bldg_rate_mode": "depreciated_rate",
+    "bldg_depreciated_rate": 12300,
+    "bldg_replacement_rate": 18000,
+    "bldg_dep_pct_override": "",
+    "realizable_pct": 90,
+    "distress_pct": 75,
+    "fmv_override": "",
+    "realizable_override": "",
+    "distress_override": "",
+    "narrative_notes": "",
+    "other_important_info": ""
+  },
+  "annexure": {
+    "purpose": "Find Out Market Value",
+    "conflict_of_interest": "No",
+    "info_sources": "Marketability Of Property, Market Survey",
+    "procedures": "As Per Documents and Site Visit, Market Inquiry",
+    "major_factors": "No",
+    "major_factors_2": "No",
+    "caveats_docs": "NA Plan, Sale Deed, NA Order, Banakhat Copy, Construction Permission."
+  },
+  "options": {
+    "highlight_tbc": true,
+    "keep_template_media_if_empty": true
+  },
+  "attachments": {
+    "map_image": {
+      "stored_path": "sample_kansa_plot12/auto_map_1796720259.jpg",
+      "url": "/uploads/sample_kansa_plot12/auto_map_1796720259.jpg"
+    },
+    "property_photos": [],
+    "jantri_image": null
+  }
+}

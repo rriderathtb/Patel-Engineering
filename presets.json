@@ -1,0 +1,433 @@
+{
+  "valuers": [
+    {
+      "id": "dilip_patel",
+      "label": "Dilip A Patel (CAT-I/543)",
+      "name": "Dilip A Patel",
+      "reg_no": "CAT-I/543",
+      "place": "Vijapur"
+    }
+  ],
+  "banks": [
+    {
+      "id": "ubi_visnagar",
+      "label": "Union Bank Of India – Visnagar Branch",
+      "addressee": "The Manager",
+      "bank_name": "Union Bank Of India",
+      "branch_name": "Visnagar Branch,",
+      "restriction_name": "Union Bank Of India"
+    },
+    {
+      "id": "ggb_visnagar",
+      "label": "Gujarat Gramin Bank – Visnagar Branch",
+      "addressee": "The Manager",
+      "bank_name": "Gujarat Gramin Bank",
+      "branch_name": "Visnagar Branch,",
+      "restriction_name": "Gujarat Gramin Bank"
+    },
+    {
+      "id": "sbi_visnagar",
+      "label": "State Bank of India – Visnagar Branch",
+      "addressee": "The Branch Manager",
+      "bank_name": "State Bank of India",
+      "branch_name": "Visnagar Branch,",
+      "restriction_name": "State Bank of India"
+    },
+    {
+      "id": "bob_visnagar",
+      "label": "Bank of Baroda – Visnagar Branch",
+      "addressee": "The Branch Manager",
+      "bank_name": "Bank of Baroda",
+      "branch_name": "Visnagar Branch,",
+      "restriction_name": "Bank of Baroda"
+    },
+    {
+      "id": "hdfc_mehsana",
+      "label": "HDFC Bank – Mehsana Branch",
+      "addressee": "The Manager",
+      "bank_name": "HDFC Bank Ltd.",
+      "branch_name": "Mehsana Branch,",
+      "restriction_name": "HDFC Bank Ltd."
+    }
+  ],
+  "localities": [
+    {
+      "id": "kansa_tirupati_2",
+      "label": "Kansa – Tirupati Bunglows Part-2 (Visnagar)",
+      "location": {
+        "society_name": "Tirupati Bunglows Part-2",
+        "survey_no": "421/Paiki",
+        "nearby_landmark": "Nr. Marutinandan Bunglow",
+        "road_name": "Thalota Road",
+        "village": "Kansa",
+        "taluka": "Visnagar",
+        "district": "Mehsana (N.G.)",
+        "district_short": "Mehsana",
+        "pincode": "384315",
+        "city_town": "Kansa, Visnagar"
+      },
+      "documents": {
+        "na_order": "Order No. Jp/Mahesul/Al/Na/Sr/Vashi/98/96-97 dated 20/10/1996, issued by District Development Officer (DDO), Mehsana",
+        "construction_permission": "Tharav No. 7 dated 17/04/1997, Construction Permission by Kansa Gram Panchayat"
+      },
+      "building_plan": {
+        "plan_date_validity": "NA Order dated 20/10/1996; Construction Permission Tharav No. 7 dated 17/04/1997",
+        "plan_authority": "DDO Mehsana / Kansa Gram Panchayat"
+      },
+      "site": {
+        "class_income": "Middle",
+        "class_urban": "Semi Urban",
+        "local_body": "Kansa Gram Panchayat",
+        "locality_class": "Middle Class",
+        "surrounding_dev": "Developed Residential Area",
+        "water_supply": "By Gram Panchayat",
+        "sewerage": "Private Sewer",
+        "advantage_1": "Residential House in developed residential area",
+        "advantage_2": "Near Thalota Road, all amenities near by"
+      },
+      "valuation": {
+        "jantri_land_base_rate": 525,
+        "jantri_land_multiplier": 2.0,
+        "jantri_bldg_rate": 14850,
+        "adopted_land_rate": 15000
+      }
+    },
+    {
+      "id": "visnagar_nagarpalika",
+      "label": "Visnagar Town (Nagarpalika)",
+      "location": {
+        "society_name": "",
+        "survey_no": "",
+        "nearby_landmark": "",
+        "road_name": "",
+        "village": "Visnagar",
+        "taluka": "Visnagar",
+        "district": "Mehsana (N.G.)",
+        "district_short": "Mehsana",
+        "pincode": "384315",
+        "city_town": "Visnagar"
+      },
+      "documents": {
+        "na_order": "NA Approved Layout",
+        "construction_permission": "Approved by Visnagar Nagarpalika"
+      },
+      "building_plan": {
+        "plan_date_validity": "Approved Building Plan",
+        "plan_authority": "Visnagar Nagarpalika"
+      },
+      "site": {
+        "class_income": "Middle",
+        "class_urban": "Urban",
+        "local_body": "Visnagar Nagarpalika",
+        "locality_class": "Middle Class",
+        "surrounding_dev": "Developed Residential Area",
+        "water_supply": "By Nagarpalika",
+        "sewerage": "Municipal / Underground Sewer",
+        "advantage_1": "Residential property in developed municipal area",
+        "advantage_2": "Near main road with all civic amenities nearby"
+      },
+      "valuation": {
+        "jantri_land_base_rate": 0,
+        "jantri_land_multiplier": 2.0,
+        "jantri_bldg_rate": 14850,
+        "adopted_land_rate": 0
+      }
+    },
+    {
+      "id": "vijapur_nagarpalika",
+      "label": "Vijapur Town (Nagarpalika)",
+      "location": {
+        "society_name": "",
+        "survey_no": "",
+        "nearby_landmark": "",
+        "road_name": "",
+        "village": "Vijapur",
+        "taluka": "Vijapur",
+        "district": "Mehsana (N.G.)",
+        "district_short": "Mehsana",
+        "pincode": "382870",
+        "city_town": "Vijapur"
+      },
+      "documents": {
+        "na_order": "NA Approved Layout",
+        "construction_permission": "Approved by Vijapur Nagarpalika"
+      },
+      "building_plan": {
+        "plan_date_validity": "Approved Building Plan",
+        "plan_authority": "Vijapur Nagarpalika"
+      },
+      "site": {
+        "class_income": "Middle",
+        "class_urban": "Semi Urban",
+        "local_body": "Vijapur Nagarpalika",
+        "locality_class": "Middle Class",
+        "surrounding_dev": "Developed Residential Area",
+        "water_supply": "By Nagarpalika",
+        "sewerage": "Underground / Private Sewer",
+        "advantage_1": "Well connected residential locality in Vijapur",
+        "advantage_2": "Schools, hospital, bus stand and market nearby"
+      },
+      "valuation": {
+        "jantri_land_base_rate": 0,
+        "jantri_land_multiplier": 2.0,
+        "jantri_bldg_rate": 14850,
+        "adopted_land_rate": 0
+      }
+    }
+  ],
+  "building_templates": [
+    {
+      "id": "res_load_bearing_gf_ff",
+      "label": "Residential House (Load Bearing GF+FF)",
+      "property": {
+        "short_title": "Residential House",
+        "brief_description": "Residential Building (GF+FF)",
+        "tenure": "Free Hold (However please refer TSR)"
+      },
+      "location_flags": {
+        "is_residential": "Yes",
+        "is_commercial": "NA",
+        "is_industrial": "NA"
+      },
+      "site_defaults": {
+        "use_type": "Residential Building",
+        "usage_restriction": "No Use Except Residential Use",
+        "layout_approved": "NA Approved Layout",
+        "shape": "Rectangular",
+        "topography": "Levelled",
+        "flooding": "Nil",
+        "civic_amenities": "All Amenities Near By",
+        "road_facilities": "Yes",
+        "land_locked": "No",
+        "power_supply": "Yes",
+        "govt_enactments": "No",
+        "agri_conversion": "No (NA Land)",
+        "special_remarks_yn": "No",
+        "remark_1": "No Threat Is Found",
+        "remark_2": "Not notified for acquisition"
+      },
+      "building": {
+        "has_building": true,
+        "type_of_building": "Residential Building",
+        "construction_type": "Load Bearing Wall Structure",
+        "total_life_years": 60,
+        "floors_short": "GF+FF",
+        "floors_height_desc": "GF + FF, approx. 3.00 Mt each floor",
+        "roof_height_mt": 3.0,
+        "ext_condition": "Normal",
+        "int_condition": "Normal"
+      },
+      "specs": {
+        "foundation": {"gf": "Load Bearing Wall", "ff": "Load Bearing Wall"},
+        "basement": {"gf": "NO", "ff": "NO"},
+        "superstructure": {"gf": "Brick Masonry", "ff": "Brick Masonry"},
+        "joinery": {"gf": "Wooden Frame & Shutter", "ff": "Wooden Frame & Shutter"},
+        "rcc_works": {"gf": "RCC Slab", "ff": "RCC Slab"},
+        "plastering": {"gf": "Both Side Plaster", "ff": "Both Side Plaster"},
+        "flooring": {"gf": "Vitrified Tiles", "ff": "Vitrified Tiles"},
+        "special_finish": {"gf": "Normal", "ff": "Normal"},
+        "roofing": {"gf": "RCC Slab Roofing", "ff": "RCC Slab Roofing"},
+        "drainage": {"gf": "Private Sewer", "ff": "Private Sewer"},
+        "compound_height": {"gf": "To be confirmed", "ff": ""},
+        "compound_length": {"gf": "To be confirmed", "ff": ""},
+        "compound_type": {"gf": "To be confirmed", "ff": ""},
+        "wiring_type": {"gf": "Concealed", "ff": "Concealed"},
+        "fittings_class": {"gf": "Ordinary", "ff": "Ordinary"},
+        "light_points": {"gf": "___", "ff": "___"},
+        "fan_points": {"gf": "___", "ff": "___"},
+        "plug_points": {"gf": "___", "ff": "___"},
+        "elec_other": {"gf": "___", "ff": "___"},
+        "plumbing_header": {"gf": "___", "ff": "___"},
+        "water_closets": {"gf": "2 Nos. (Total)", "ff": ""},
+        "wash_basins": {"gf": "___", "ff": "___"},
+        "urinals": {"gf": "___", "ff": "___"},
+        "bath_tubs": {"gf": "___", "ff": "___"},
+        "water_meter_taps": {"gf": "___", "ff": "___"},
+        "other_fixtures": {"gf": "Toilet 1, Bath 2; Overhead tank on terrace", "ff": ""}
+      }
+    },
+    {
+      "id": "res_rcc_bungalow",
+      "label": "Residential Bungalow (RCC Frame Structure)",
+      "property": {
+        "short_title": "Residential Bungalow",
+        "brief_description": "RCC Framed Residential Building (GF+FF)",
+        "tenure": "Free Hold (However please refer TSR)"
+      },
+      "location_flags": {
+        "is_residential": "Yes",
+        "is_commercial": "NA",
+        "is_industrial": "NA"
+      },
+      "site_defaults": {
+        "use_type": "Residential Building",
+        "usage_restriction": "No Use Except Residential Use",
+        "layout_approved": "NA Approved Layout",
+        "shape": "Rectangular",
+        "topography": "Levelled",
+        "flooding": "Nil",
+        "civic_amenities": "All Amenities Near By",
+        "road_facilities": "Yes",
+        "land_locked": "No",
+        "power_supply": "Yes",
+        "govt_enactments": "No",
+        "agri_conversion": "No (NA Land)",
+        "special_remarks_yn": "No",
+        "remark_1": "No Threat Is Found",
+        "remark_2": "Not notified for acquisition"
+      },
+      "building": {
+        "has_building": true,
+        "type_of_building": "Residential Building",
+        "construction_type": "RCC Framed Structure",
+        "total_life_years": 70,
+        "floors_short": "GF+FF",
+        "floors_height_desc": "GF + FF, approx. 3.00 Mt each floor",
+        "roof_height_mt": 3.0,
+        "ext_condition": "Good",
+        "int_condition": "Good"
+      },
+      "specs": {
+        "foundation": {"gf": "RCC Column Footing", "ff": "RCC Columns"},
+        "basement": {"gf": "NO", "ff": "NO"},
+        "superstructure": {"gf": "RCC Frame & Brick Masonry", "ff": "RCC Frame & Brick Masonry"},
+        "joinery": {"gf": "Wooden Frame & Flush Door / Aluminium Windows", "ff": "Wooden Frame & Flush Door / Aluminium Windows"},
+        "rcc_works": {"gf": "RCC Column, Beam & Slab", "ff": "RCC Column, Beam & Slab"},
+        "plastering": {"gf": "Both Side Cement Plaster", "ff": "Both Side Cement Plaster"},
+        "flooring": {"gf": "Vitrified Tiles", "ff": "Vitrified Tiles"},
+        "special_finish": {"gf": "Granite Kitchen Platform, Glazed Dado", "ff": "Normal"},
+        "roofing": {"gf": "RCC Slab with Weather Proofing", "ff": "RCC Slab with Weather Proofing"},
+        "drainage": {"gf": "Underground Sewer", "ff": "Underground Sewer"},
+        "compound_height": {"gf": "5.00 Ft Approx", "ff": ""},
+        "compound_length": {"gf": "As Per Site", "ff": ""},
+        "compound_type": {"gf": "Brick Masonry Compound Wall with MS Gate", "ff": ""},
+        "wiring_type": {"gf": "Concealed Copper Wiring", "ff": "Concealed Copper Wiring"},
+        "fittings_class": {"gf": "Ordinary / Standard", "ff": "Ordinary / Standard"},
+        "light_points": {"gf": "Adequate", "ff": "Adequate"},
+        "fan_points": {"gf": "Adequate", "ff": "Adequate"},
+        "plug_points": {"gf": "Adequate", "ff": "Adequate"},
+        "elec_other": {"gf": "MCB / AC Points", "ff": "MCB / AC Points"},
+        "plumbing_header": {"gf": "Concealed", "ff": "Concealed"},
+        "water_closets": {"gf": "2 Nos. (Western/Indian)", "ff": ""},
+        "wash_basins": {"gf": "2 Nos.", "ff": "1 No."},
+        "urinals": {"gf": "Nil", "ff": "Nil"},
+        "bath_tubs": {"gf": "Nil", "ff": "Nil"},
+        "water_meter_taps": {"gf": "Standard Brass/CP Fittings", "ff": "Standard Brass/CP Fittings"},
+        "other_fixtures": {"gf": "Overhead PVC Water Tank on Terrace", "ff": ""}
+      }
+    },
+    {
+      "id": "commercial_shop",
+      "label": "Commercial Shop / Building (RCC)",
+      "property": {
+        "short_title": "Commercial Shop / Building",
+        "brief_description": "RCC Commercial Premises",
+        "tenure": "Free Hold (However please refer TSR)"
+      },
+      "location_flags": {
+        "is_residential": "NA",
+        "is_commercial": "Yes",
+        "is_industrial": "NA"
+      },
+      "site_defaults": {
+        "use_type": "Commercial Building",
+        "usage_restriction": "Commercial Use Only",
+        "layout_approved": "NA Approved Commercial Layout",
+        "shape": "Rectangular",
+        "topography": "Levelled",
+        "flooding": "Nil",
+        "civic_amenities": "All Amenities Near By",
+        "road_facilities": "Yes",
+        "land_locked": "No",
+        "power_supply": "Yes",
+        "govt_enactments": "No",
+        "agri_conversion": "No (NA Commercial Land)",
+        "special_remarks_yn": "No",
+        "remark_1": "No Threat Is Found",
+        "remark_2": "Not notified for acquisition"
+      },
+      "building": {
+        "has_building": true,
+        "type_of_building": "Commercial Building",
+        "construction_type": "RCC Framed Structure",
+        "total_life_years": 70,
+        "floors_short": "GF",
+        "floors_height_desc": "Ground Floor, approx. 3.30 Mt",
+        "roof_height_mt": 3.3,
+        "ext_condition": "Good",
+        "int_condition": "Good"
+      },
+      "specs": {
+        "foundation": {"gf": "RCC Column Footing", "ff": "NA"},
+        "basement": {"gf": "NO", "ff": "NA"},
+        "superstructure": {"gf": "RCC Frame & Brick Masonry", "ff": "NA"},
+        "joinery": {"gf": "MS Rolling Shutter & Glass Door", "ff": "NA"},
+        "rcc_works": {"gf": "RCC Column, Beam & Slab", "ff": "NA"},
+        "plastering": {"gf": "Both Side Plaster", "ff": "NA"},
+        "flooring": {"gf": "Vitrified Tiles", "ff": "NA"},
+        "special_finish": {"gf": "Normal Commercial Finish", "ff": "NA"},
+        "roofing": {"gf": "RCC Slab Roofing", "ff": "NA"},
+        "drainage": {"gf": "Connected to Drain", "ff": "NA"},
+        "compound_height": {"gf": "NA", "ff": ""},
+        "compound_length": {"gf": "NA", "ff": ""},
+        "compound_type": {"gf": "NA", "ff": ""},
+        "wiring_type": {"gf": "Concealed", "ff": "NA"},
+        "fittings_class": {"gf": "Ordinary", "ff": "NA"},
+        "light_points": {"gf": "Adequate", "ff": "NA"},
+        "fan_points": {"gf": "Adequate", "ff": "NA"},
+        "plug_points": {"gf": "Adequate", "ff": "NA"},
+        "elec_other": {"gf": "-", "ff": "NA"},
+        "plumbing_header": {"gf": "Standard", "ff": "NA"},
+        "water_closets": {"gf": "1 No.", "ff": ""},
+        "wash_basins": {"gf": "1 No.", "ff": "NA"},
+        "urinals": {"gf": "Nil", "ff": "NA"},
+        "bath_tubs": {"gf": "Nil", "ff": "NA"},
+        "water_meter_taps": {"gf": "Standard Taps", "ff": "NA"},
+        "other_fixtures": {"gf": "Common / Attached Toilet", "ff": ""}
+      }
+    },
+    {
+      "id": "open_na_plot",
+      "label": "Open NA Residential Plot (Land Only)",
+      "property": {
+        "short_title": "Open NA Residential Plot",
+        "brief_description": "Open Non-Agricultural Residential Plot",
+        "tenure": "Free Hold (However please refer TSR)"
+      },
+      "location_flags": {
+        "is_residential": "Yes",
+        "is_commercial": "NA",
+        "is_industrial": "NA"
+      },
+      "site_defaults": {
+        "use_type": "Residential Open Plot",
+        "usage_restriction": "No Use Except Residential Use",
+        "layout_approved": "NA Approved Layout",
+        "shape": "Rectangular",
+        "topography": "Levelled",
+        "flooding": "Nil",
+        "civic_amenities": "All Amenities Near By",
+        "road_facilities": "Yes",
+        "land_locked": "No",
+        "power_supply": "Available Nearby",
+        "govt_enactments": "No",
+        "agri_conversion": "No (NA Land)",
+        "special_remarks_yn": "No",
+        "remark_1": "No Threat Is Found",
+        "remark_2": "Not notified for acquisition"
+      },
+      "building": {
+        "has_building": false,
+        "type_of_building": "NA (Open Plot)",
+        "construction_type": "NA",
+        "total_life_years": 60,
+        "floors_short": "",
+        "floors_height_desc": "NA",
+        "roof_height_mt": 0,
+        "ext_condition": "NA",
+        "int_condition": "NA"
+      },
+      "specs": {}
+    }
+  ]
+}

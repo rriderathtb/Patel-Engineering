@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PatelValuer — Bank Valuation Report Automator</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <!-- Optional Leaflet map for visual pin picking; app works 100% offline if unavailable -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">PV</div>
+      <div>
+        <h1>PatelValuer</h1>
+        <span class="subtitle">Patel Engineering • Bank Valuation Report Automator</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <select id="caseSelect" class="top-select" title="Load Saved Case">
+        <option value="">-- Saved Cases --</option>
+      </select>
+      <button class="btn btn-ghost" id="btnNewCase" title="Start a blank new report">+ New</button>
+      <button class="btn btn-ghost" id="btnCloneCase" title="Duplicate current report as a new customer">Clone</button>
+      <button class="btn btn-secondary" id="btnSaveCase">Save Draft</button>
+      <button class="btn btn-primary" id="btnTopGenerate">Generate .DOCX</button>
+    </div>
+  </header>
+
+  <!-- Quick Presets Automation Strip -->
+  <section class="preset-bar">
+    <div class="preset-group">
+      <label>Valuer Profile</label>
+      <select id="presetValuer"></select>
+    </div>
+    <div class="preset-group">
+      <label>Bank &amp; Branch</label>
+      <div class="preset-inline">
+        <select id="presetBank"></select>
+        <button class="btn btn-xs" id="btnSaveBankPreset" title="Save current Bank & Branch as preset">+ Save</button>
+      </div>
+    </div>
+    <div class="preset-group">
+      <label>Locality / Society Preset</label>
+      <div class="preset-inline">
+        <select id="presetLocality"></select>
+        <button class="btn btn-xs" id="btnSaveLocalityPreset" title="Save current Locality, NA Order & Jantri as preset">+ Save</button>
+      </div>
+    </div>
+    <div class="preset-group">
+      <label>Building Type Preset</label>
+      <select id="presetBuilding"></select>
+    </div>
+  </section>
+
+  <!-- Navigation Steps -->
+  <nav class="step-tabs" id="stepTabs">
+    <button class="step-tab active" data-step="1"><span class="step-num">1</span> Bank, Owner &amp; Docs</button>
+    <button class="step-tab" data-step="2"><span class="step-num">2</span> Location &amp; Nearby Geo</button>
+    <button class="step-tab" data-step="3"><span class="step-num">3</span> Site &amp; Boundaries</button>
+    <button class="step-tab" data-step="4"><span class="step-num">4</span> Building &amp; Specs</button>
+    <button class="step-tab" data-step="5"><span class="step-num">5</span> Valuation &amp; Jantri</button>
+    <button class="step-tab" data-step="6"><span class="step-num">6</span> Photos, Map &amp; Scan</button>
+    <button class="step-tab" data-step="7"><span class="step-num">7</span> Review &amp; Export</button>
+  </nav>
+
+  <main class="workspace">
+    <div class="form-column">
+
+      <!-- STEP 1: BANK, OWNER & DOCS -->
+      <section class="step-panel active" data-step="1">
+        <div class="card">
+          <div class="card-head">
+            <h2>1. Report Dates, Valuer &amp; Bank Details</h2>
+            <button class="btn btn-xs" id="btnTodayDates">Set Today's Date</button>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label>Valuation Date (DD/MM/YYYY)</label>
+              <input type="text" data-path="meta.valuation_date" placeholder="04/12/2026" />
+            </div>
+            <div class="field">
+              <label>Inspection Date (DD/MM/YYYY)</label>
+              <input type="text" data-path="meta.inspection_date" placeholder="03/10/2026" />
+            </div>
+            <div class="field">
+              <label>Purpose of Valuation</label>
+              <input type="text" data-path="meta.purpose" placeholder="Find Out Fair Market Value" />
+            </div>
+            <div class="field">
+              <label>Bank Name</label>
+              <input type="text" data-path="bank.bank_name" placeholder="Union Bank Of India" />
+            </div>
+            <div class="field">
+              <label>Branch Name</label>
+              <input type="text" data-path="bank.branch_name" placeholder="Visnagar Branch," />
+            </div>
+            <div class="field">
+              <label>Addressee</label>
+              <input type="text" data-path="bank.addressee" placeholder="The Manager" />
+            </div>
+            <div class="field">
+              <label>Annexure-III Bank Restriction</label>
+              <input type="text" data-path="bank.restriction_name" placeholder="Auto-matches Bank Name" />
+            </div>
+            <div class="field">
+              <label>Valuer Name</label>
+              <input type="text" data-path="valuer.name" />
+            </div>
+            <div class="field">
+              <label>Valuer Reg. No. &amp; Place</label>
+              <div class="split-2">
+                <input type="text" data-path="valuer.reg_no" placeholder="CAT-I/543" />
+                <input type="text" data-path="valuer.place" placeholder="Vijapur" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>2. Owner &amp; Property Overview</h2>
+          </div>
+          <div class="grid-3">
+            <div class="field span-2">
+              <label>Owner Name(s)</label>
+              <input type="text" data-path="owner.names" placeholder="e.g. Raval Amishaben Himanshukumar" />
+            </div>
+            <div class="field">
+              <label>Ownership Share / Type</label>
+              <input type="text" data-path="owner.ownership_type" placeholder="Sole Ownership / Joint (50% each)" />
+            </div>
+            <div class="field">
+              <label>Owner Phone <span class="tag-tbc">TBC if empty</span></label>
+              <input type="text" data-path="owner.phone" placeholder="to be filled" />
+            </div>
+            <div class="field">
+              <label>Cover Property Title</label>
+              <input type="text" data-path="property.short_title" placeholder="Residential House" />
+            </div>
+            <div class="field">
+              <label>Brief Description (Sec I.5)</label>
+              <input type="text" data-path="property.brief_description" placeholder="Residential Building (GF+FF)" />
+            </div>
+            <div class="field span-2">
+              <label>Tenure / Leasehold Details (Sec I.5a)</label>
+              <input type="text" data-path="property.tenure" placeholder="Free Hold (However please refer TSR)" />
+            </div>
+            <div class="field">
+              <label>Owner Address (blank = Property Address)</label>
+              <input type="text" data-path="owner.address" placeholder="Leave blank to mirror property address" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>3. Documents Produced for Perusal</h2>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Sale Deed / Banakhat</label>
+              <input type="text" data-path="documents.sale_deed" />
+            </div>
+            <div class="field">
+              <label>BU Permission</label>
+              <input type="text" data-path="documents.bu_permission" />
+            </div>
+            <div class="field span-2">
+              <label>NA Order Details</label>
+              <input type="text" data-path="documents.na_order" />
+            </div>
+            <div class="field span-2">
+              <label>Construction Permission</label>
+              <input type="text" data-path="documents.construction_permission" />
+            </div>
+            <div class="field span-2">
+              <label>Other Documents</label>
+              <input type="text" data-path="documents.other_docs" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: LOCATION & NEARBY GEO -->
+      <section class="step-panel" data-step="2">
+        <div class="card">
+          <div class="card-head">
+            <h2>1. Property Address &amp; Revenue Details</h2>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label>Plot / Flat / Shop No.</label>
+              <input type="text" data-path="location.plot_no" placeholder="Plot No. 12" />
+            </div>
+            <div class="field">
+              <label>Society / Building Name</label>
+              <input type="text" data-path="location.society_name" placeholder="Tirupati Bunglows Part-2" />
+            </div>
+            <div class="field">
+              <label>Revenue Survey / Block No.</label>
+              <input type="text" data-path="location.survey_no" placeholder="421/Paiki" />
+            </div>
+            <div class="field">
+              <label>Nearby Famous Landmark</label>
+              <input type="text" data-path="location.nearby_landmark" placeholder="Nr. Marutinandan Bunglow" />
+            </div>
+            <div class="field">
+              <label>Road Name</label>
+              <input type="text" data-path="location.road_name" placeholder="Thalota Road" />
+            </div>
+            <div class="field">
+              <label>Door No.</label>
+              <input type="text" data-path="location.door_no" placeholder="NA" />
+            </div>
+            <div class="field">
+              <label>Village / T.S. No.</label>
+              <input type="text" data-path="location.village" placeholder="Kansa" />
+            </div>
+            <div class="field">
+              <label>Taluka / Ward</label>
+              <input type="text" data-path="location.taluka" placeholder="Visnagar" />
+            </div>
+            <div class="field">
+              <label>District</label>
+              <input type="text" data-path="location.district" placeholder="Mehsana (N.G.)" />
+            </div>
+            <div class="field">
+              <label>Pincode</label>
+              <input type="text" data-path="location.pincode" placeholder="384315" />
+            </div>
+            <div class="field">
+              <label>City / Town (Sec I.8)</label>
+              <input type="text" data-path="location.city_town" placeholder="Kansa, Visnagar" />
+            </div>
+            <div class="field">
+              <label>Area Usage Flags</label>
+              <div class="split-3">
+                <input type="text" data-path="location.is_residential" title="Residential" placeholder="Res: Yes" />
+                <input type="text" data-path="location.is_commercial" title="Commercial" placeholder="Com: NA" />
+                <input type="text" data-path="location.is_industrial" title="Industrial" placeholder="Ind: NA" />
+              </div>
+            </div>
+            <div class="field span-3">
+              <label>Full Address Preview (or Custom Override)</label>
+              <input type="text" data-path="location.full_address_override" id="fullAddressPreview" placeholder="Auto-built from fields above; type here only to override" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>2. Smart Geolocation &amp; Famous Nearby Landmark Fetcher</h2>
+            <span class="hint">Auto-fetch via GPS / OpenStreetMap, or enter manually if offline</span>
+          </div>
+          <div class="geo-grid">
+            <div>
+              <div class="field">
+                <label>Paste Google Maps Link, Decimal, or DMS Coordinates</label>
+                <div class="input-btn-row">
+                  <input type="text" id="coordPasteInput" placeholder="e.g. 23.70954, 72.535625 or Google Maps URL" />
+                  <button class="btn btn-secondary" id="btnParseCoords">Parse</button>
+                </div>
+              </div>
+              <div class="grid-2" style="margin-top: 10px;">
+                <div class="field">
+                  <label>Latitude (Decimal)</label>
+                  <input type="number" step="0.000001" data-path="site.coords_lat" id="coordLat" />
+                </div>
+                <div class="field">
+                  <label>Longitude (Decimal)</label>
+                  <input type="number" step="0.000001" data-path="site.coords_lon" id="coordLon" />
+                </div>
+              </div>
+              <div class="field" style="margin-top: 10px;">
+                <label>Formatted DMS Coordinates (Sec 13.2)</label>
+                <input type="text" data-path="site.coords_dms" id="coordDms" placeholder='23°42&#39;34.9"N 72°32&#39;08.4"E' />
+              </div>
+              <div class="btn-row" style="margin-top: 12px;">
+                <button class="btn btn-primary" id="btnFetchNearby">Fetch Nearby Famous Places &amp; Address</button>
+              </div>
+              <div id="nearbyStatus" class="status-banner hidden"></div>
+              <div id="nearbyResults" class="nearby-results"></div>
+            </div>
+            <div>
+              <div id="leafletMap" class="leaflet-box">
+                <div class="map-placeholder">Click "Locate" or enter Lat/Lon to preview interactive map pin</div>
+              </div>
+              <p class="tiny-note">Tip: Click anywhere on the map to set property pin, or upload a GPS photo in Step 6 to auto-read coordinates.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3: SITE & BOUNDARIES -->
+      <section class="step-panel" data-step="3">
+        <div class="card">
+          <div class="card-head">
+            <h2>1. Plot Area &amp; Auto Unit Conversion</h2>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label>Input Area Unit</label>
+              <select data-path="site.area_unit">
+                <option value="sq.mt">Square Meters (sq.mt)</option>
+                <option value="sq.ft">Square Feet (sq.ft)</option>
+                <option value="sq.yd">Square Yards / Vaar (sq.yd)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Area As Per Deed (13A)</label>
+              <input type="number" step="0.01" data-path="site.deed_area" />
+            </div>
+            <div class="field">
+              <label>Actual Area on Site (13B)</label>
+              <input type="number" step="0.01" data-path="site.actual_area" />
+            </div>
+          </div>
+          <div class="auto-readout" id="siteAreaReadout">Considered Area: —</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>2. Four-Side Boundaries (Sec 13)</h2>
+            <button class="btn btn-xs" id="btnCopyBoundaries">Copy Deed → Actuals</button>
+          </div>
+          <table class="mini-table">
+            <thead>
+              <tr><th>Direction</th><th>A. As Per The Deed</th><th>B. Actuals on Site</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>North</strong></td>
+                <td><input type="text" data-path="site.boundaries_deed.north" /></td>
+                <td><input type="text" data-path="site.boundaries_actual.north" /></td>
+              </tr>
+              <tr>
+                <td><strong>South</strong></td>
+                <td><input type="text" data-path="site.boundaries_deed.south" /></td>
+                <td><input type="text" data-path="site.boundaries_actual.south" /></td>
+              </tr>
+              <tr>
+                <td><strong>East</strong></td>
+                <td><input type="text" data-path="site.boundaries_deed.east" /></td>
+                <td><input type="text" data-path="site.boundaries_actual.east" /></td>
+              </tr>
+              <tr>
+                <td><strong>West</strong></td>
+                <td><input type="text" data-path="site.boundaries_deed.west" /></td>
+                <td><input type="text" data-path="site.boundaries_actual.west" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>3. Site Classification &amp; Characteristics (Sec I.9–16 &amp; II)</h2>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label>Occupancy (Sec I.16)</label>
+              <input type="text" data-path="site.occupation" />
+            </div>
+            <div class="field">
+              <label>Area Class (High/Middle/Poor)</label>
+              <select data-path="site.class_income">
+                <option>High</option><option>Middle</option><option>Poor</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Urban / Semi Urban / Rural</label>
+              <select data-path="site.class_urban">
+                <option>Urban</option><option>Semi Urban</option><option>Rural</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Local Authority / Panchayat (Sec I.10)</label>
+              <input type="text" data-path="site.local_body" />
+            </div>
+            <div class="field">
+              <label>Road Width &amp; Unit (Sec II.13)</label>
+              <div class="split-2">
+                <input type="number" step="0.01" data-path="site.road_width" />
+                <select data-path="site.road_width_unit">
+                  <option value="mt">Meters (Mt)</option>
+                  <option value="ft">Feet (ft)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>Road Type (Sec II.12)</label>
+              <input type="text" data-path="site.road_type" placeholder="RCC / Bitumen / WBM / To be confirmed" />
+            </div>
+            <div class="field">
+              <label>Shape of Land</label>
+              <input type="text" data-path="site.shape" />
+            </div>
+            <div class="field">
+              <label>Plot Position (Corner / Intermittent)</label>
+              <input type="text" data-path="site.plot_position" />
+            </div>
+            <div class="field">
+              <label>Water Potentiality</label>
+              <input type="text" data-path="site.water_supply" />
+            </div>
+            <div class="field">
+              <label>Sewerage System</label>
+              <input type="text" data-path="site.sewerage" />
+            </div>
+            <div class="field">
+              <label>Civic Amenities Feasibility</label>
+              <input type="text" data-path="site.civic_amenities" />
+            </div>
+            <div class="field">
+              <label>Usage Restriction</label>
+              <input type="text" data-path="site.usage_restriction" />
+            </div>
+            <div class="field span-3">
+              <label>Advantage of Site (Line 1)</label>
+              <input type="text" data-path="site.advantage_1" />
+            </div>
+            <div class="field span-3">
+              <label>Advantage of Site (Line 2 — Near Landmark / Amenities)</label>
+              <input type="text" data-path="site.advantage_2" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 4: BUILDING & SPECS -->
+      <section class="step-panel" data-step="4">
+        <div class="card">
+          <div class="card-head">
+            <h2>1. Building Technical Details &amp; Floor-wise Plinth Area</h2>
+            <label class="toggle-inline">
+              <input type="checkbox" data-path="building.has_building" id="chkHasBuilding" />
+              <span>Property has Building / Structure</span>
+            </label>
+          </div>
+          <div id="buildingDetailsWrap">
+            <div class="grid-3">
+              <div class="field">
+                <label>Type of Building</label>
+                <input type="text" data-path="building.type_of_building" />
+              </div>
+              <div class="field">
+                <label>Construction Type</label>
+                <input type="text" data-path="building.construction_type" />
+              </div>
+              <div class="field">
+                <label>Year of Construction</label>
+                <input type="number" data-path="building.construction_year" />
+              </div>
+              <div class="field">
+                <label>Total Expected Life (Years)</label>
+                <input type="number" data-path="building.total_life_years" />
+              </div>
+              <div class="field">
+                <label>Future Life Override (blank = auto)</label>
+                <input type="number" data-path="building.future_life_override" placeholder="Auto: Life - Age" />
+              </div>
+              <div class="field">
+                <label>Floors Short Label</label>
+                <input type="text" data-path="building.floors_short" placeholder="GF+FF" />
+              </div>
+              <div class="field span-2">
+                <label>Floors &amp; Floor Height Description</label>
+                <input type="text" data-path="building.floors_height_desc" />
+              </div>
+              <div class="field">
+                <label>Roof Height (Mt)</label>
+                <input type="number" step="0.1" data-path="building.roof_height_mt" />
+              </div>
+              <div class="field">
+                <label>Plinth Unit</label>
+                <select data-path="building.plinth_unit">
+                  <option value="sq.mt">sq.mt</option>
+                  <option value="sq.ft">sq.ft</option>
+                  <option value="sq.yd">sq.yd</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Ground Floor Plinth Area</label>
+                <input type="number" step="0.01" data-path="building.gf_area" />
+              </div>
+              <div class="field">
+                <label>First Floor Plinth Area</label>
+                <input type="number" step="0.01" data-path="building.ff_area" />
+              </div>
+              <div class="field">
+                <label>Second Floor Plinth Area</label>
+                <input type="number" step="0.01" data-path="building.sf_area" />
+              </div>
+              <div class="field">
+                <label>Other / Terrace Room Area</label>
+                <input type="number" step="0.01" data-path="building.other_area" />
+              </div>
+              <div class="field">
+                <label>Exterior / Interior Condition</label>
+                <div class="split-2">
+                  <select data-path="building.ext_condition"><option>Excellent</option><option>Good</option><option>Normal</option><option>Poor</option></select>
+                  <select data-path="building.int_condition"><option>Excellent</option><option>Good</option><option>Normal</option><option>Poor</option></select>
+                </div>
+              </div>
+              <div class="field span-2">
+                <label>Approved Plan Date &amp; Validity (Part-B 1g)</label>
+                <input type="text" data-path="building.plan_date_validity" />
+              </div>
+              <div class="field">
+                <label>Plan Issuing Authority</label>
+                <input type="text" data-path="building.plan_authority" />
+              </div>
+            </div>
+            <div class="auto-readout" id="buildingPlinthReadout">Total Plinth: — | Age: — | Future Life: —</div>
+          </div>
+        </div>
+
+        <div class="card" id="specsCard">
+          <div class="card-head">
+            <h2>2. Floor-wise Construction Specifications</h2>
+            <button class="btn btn-xs" id="btnFillStandardSpecs">Fill "Standard" for Blank Points</button>
+          </div>
+          <table class="mini-table" id="specsTable">
+            <thead>
+              <tr><th>Particulars</th><th>Ground Floor (or Combined)</th><th>First Floor</th></tr>
+            </thead>
+            <tbody id="specsTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- STEP 5: VALUATION & JANTRI -->
+      <section class="step-panel" data-step="5">
+        <div class="card">
+          <div class="card-head">
+            <h2>1. Land &amp; Jantri (Circle Rate) Calculation</h2>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label>Adopted Land Market Rate (Rs/sq.mt)</label>
+              <input type="number" step="100" data-path="valuation.adopted_land_rate" />
+            </div>
+            <div class="field">
+              <label>Jantri Land Base Rate (Rs/sq.mt)</label>
+              <input type="number" step="1" data-path="valuation.jantri_land_base_rate" />
+            </div>
+            <div class="field">
+              <label>Jantri Land Multiplier (e.g. 2.00)</label>
+              <input type="number" step="0.1" data-path="valuation.jantri_land_multiplier" />
+            </div>
+            <div class="field">
+              <label>Jantri Building Rate (Rs/sq.mt)</label>
+              <input type="number" step="1" data-path="valuation.jantri_bldg_rate" />
+            </div>
+            <div class="field">
+              <label>Jantri Depreciation Rate (%/year)</label>
+              <input type="number" step="0.1" data-path="valuation.jantri_dep_per_year" />
+            </div>
+            <div class="field">
+              <label>Jantri Dep. % Override (blank = auto)</label>
+              <input type="number" step="0.01" data-path="valuation.jantri_bldg_dep_pct_override" placeholder="Auto: Age × 1.2%" />
+            </div>
+            <div class="field span-3">
+              <label>Prevailing Market Range &amp; Two Latest Comparable Deals (Part-A.3)</label>
+              <input type="text" data-path="part_a.market_deals_note" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>2. Building Market Valuation &amp; Summary Percentages</h2>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label>Building Rate Mode</label>
+              <select data-path="valuation.bldg_rate_mode" id="selBldgRateMode">
+                <option value="depreciated_rate">Direct Depreciated Rate (Rs/sq.mt)</option>
+                <option value="replacement_minus_dep">New Replacement Rate − Depreciation %</option>
+              </select>
+            </div>
+            <div class="field" id="fieldDepRate">
+              <label>Depreciated Construction Rate (Rs/sq.mt)</label>
+              <input type="number" step="100" data-path="valuation.bldg_depreciated_rate" />
+            </div>
+            <div class="field hidden" id="fieldRepRate">
+              <label>New Replacement Rate (Rs/sq.mt)</label>
+              <input type="number" step="100" data-path="valuation.bldg_replacement_rate" />
+            </div>
+            <div class="field hidden" id="fieldRepDep">
+              <label>Building Depreciation % Override</label>
+              <input type="number" step="0.1" data-path="valuation.bldg_dep_pct_override" placeholder="Auto: Age × 1.2%" />
+            </div>
+            <div class="field">
+              <label>Realizable % of FMV (default 90%)</label>
+              <input type="number" step="1" data-path="valuation.realizable_pct" />
+            </div>
+            <div class="field">
+              <label>Distress % of FMV (default 75%)</label>
+              <input type="number" step="1" data-path="valuation.distress_pct" />
+            </div>
+            <div class="field">
+              <label>Manual FMV Override (blank = auto)</label>
+              <input type="number" step="1000" data-path="valuation.fmv_override" placeholder="Auto rounded" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>3. Parts C, D, E &amp; F (Extra Items, Amenities, Misc, Services)</h2>
+          </div>
+          <div class="parts-grid" id="partsCDEF"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>4. Valuation Narrative &amp; Annexure-III</h2>
+            <button class="btn btn-xs" id="btnAutoNarrative">Auto-Draft Valuation Remarks</button>
+          </div>
+          <div class="field">
+            <label>Valuation Approach, Salability &amp; Future Rental Notes</label>
+            <textarea rows="3" data-path="valuation.narrative_notes" id="narrativeNotes" placeholder="Click 'Auto-Draft Valuation Remarks' or leave blank to keep standard template prompt"></textarea>
+          </div>
+          <div class="grid-2" style="margin-top: 10px;">
+            <div class="field">
+              <label>Annexure-III Information Sources</label>
+              <input type="text" data-path="annexure.info_sources" />
+            </div>
+            <div class="field">
+              <label>Annexure-III Caveats / Relied Docs</label>
+              <input type="text" data-path="annexure.caveats_docs" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 6: PHOTOS, MAP & SCAN -->
+      <section class="step-panel" data-step="6">
+        <div class="card">
+          <div class="card-head">
+            <h2>1. Property Photographs (Auto EXIF / GPS Map Camera OCR)</h2>
+            <span class="hint">Drop site photos — coordinates &amp; inspection date are extracted automatically when present</span>
+          </div>
+          <div class="dropzone" id="photoDropzone">
+            <input type="file" id="photoFileInput" accept="image/*" multiple hidden />
+            <p><strong>Click or Drag &amp; Drop Property Photos here</strong></p>
+            <span class="tiny-note">Supports JPEG, PNG, WEBP • Automatically arranged 2-per-row cleanly in the Word report</span>
+          </div>
+          <div id="photoGeoBanner" class="status-banner hidden"></div>
+          <div id="photoGrid" class="photo-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>2. Google Location / Satellite Map Image</h2>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="btn-row">
+                <button class="btn btn-primary" id="btnAutoMapSatellite">Auto-Generate Map Snapshot (Hybrid)</button>
+                <button class="btn btn-secondary" id="btnAutoMapStreet">Street Map</button>
+              </div>
+              <p class="tiny-note" style="margin-top: 8px;">If internet/tiles fail or you want exact Google Maps shop labels, upload your Google Maps screenshot below:</p>
+              <div class="dropzone small-dz" id="mapDropzone">
+                <input type="file" id="mapFileInput" accept="image/*" hidden />
+                <span>Upload / Drop Google Maps Screenshot</span>
+              </div>
+              <div id="mapStatusBanner" class="status-banner hidden"></div>
+            </div>
+            <div class="preview-box" id="mapPreviewBox">
+              <span class="tiny-note">No custom map uploaded yet</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>3. Jantri (Guideline Rate) Copy Scan</h2>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="dropzone small-dz" id="jantriDropzone">
+                <input type="file" id="jantriFileInput" accept="image/*" hidden />
+                <span>Click or Drop Jantri Page Image (JPG/PNG)</span>
+              </div>
+              <div style="margin-top: 12px;">
+                <label class="toggle-inline">
+                  <input type="checkbox" data-path="options.keep_template_media_if_empty" />
+                  <span>Fallback to sample template photos/map/Jantri if slot left empty (for testing)</span>
+                </label>
+              </div>
+            </div>
+            <div class="preview-box" id="jantriPreviewBox">
+              <span class="tiny-note">No Jantri scan uploaded yet</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 7: REVIEW & EXPORT -->
+      <section class="step-panel" data-step="7">
+        <div class="card">
+          <div class="card-head">
+            <h2>1. Pending / "To Be Confirmed" Fields Audit</h2>
+            <label class="toggle-inline">
+              <input type="checkbox" data-path="options.highlight_tbc" />
+              <span>Highlight pending fields in Yellow in Word (.docx)</span>
+            </label>
+          </div>
+          <p class="tiny-note">Click any pending item below to jump straight to that section and fill it, or leave highlighted for final review.</p>
+          <div id="auditList" class="audit-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>2. Generate Final Customer Document</h2>
+          </div>
+          <div class="export-actions">
+            <button class="btn btn-primary btn-lg" id="btnGenDocx">Generate Word Report (.DOCX)</button>
+            <button class="btn btn-secondary btn-lg" id="btnGenPdf">Generate Word + Export PDF (via MS Word)</button>
+          </div>
+          <div id="exportResult" class="export-result hidden"></div>
+        </div>
+      </section>
+
+      <div class="step-nav-footer">
+        <button class="btn btn-secondary" id="btnPrevStep">← Previous</button>
+        <button class="btn btn-primary" id="btnNextStep">Next Step →</button>
+      </div>
+    </div>
+
+    <!-- RIGHT STICKY LIVE SUMMARY SIDEBAR -->
+    <aside class="summary-column">
+      <div class="summary-card">
+        <h3>Live Valuation Summary</h3>
+        <div class="kpi-main">
+          <span class="kpi-label">Fair Market Value (Say)</span>
+          <strong class="kpi-val" id="sumFmv">Rs.0.00</strong>
+          <small class="kpi-words" id="sumFmvWords">—</small>
+        </div>
+        <div class="kpi-row">
+          <div><span>Realizable (90%)</span><strong id="sumRealizable">—</strong></div>
+          <div><span>Distress (75%)</span><strong id="sumDistress">—</strong></div>
+        </div>
+        <div class="kpi-row">
+          <div><span>Jantri Value</span><strong id="sumJantri">—</strong></div>
+          <div><span>Site Area</span><strong id="sumSiteArea">—</strong></div>
+        </div>
+
+        <div class="breakdown">
+          <h4>Abstract Breakdown</h4>
+          <div class="b-row"><span>Part-A Land</span><span id="sumPartA">—</span></div>
+          <div class="b-row"><span>Part-B Building</span><span id="sumPartB">—</span></div>
+          <div class="b-row"><span>Part-C Extra Items</span><span id="sumPartC">—</span></div>
+          <div class="b-row"><span>Part-D Amenities</span><span id="sumPartD">—</span></div>
+          <div class="b-row"><span>Part-E Misc.</span><span id="sumPartE">—</span></div>
+          <div class="b-row"><span>Part-F Services</span><span id="sumPartF">—</span></div>
+          <div class="b-row b-total"><span>Exact Total</span><span id="sumExact">—</span></div>
+        </div>
+
+        <div class="completion-box">
+          <div class="comp-head">
+            <span>Pending / TBC Items</span>
+            <strong id="pendingCountBadge">0</strong>
+          </div>
+          <div class="tiny-note" id="sideStatusNote">All fields synced automatically across Cover, General, Valuation &amp; Annexure-III.</div>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="btnSideGenerate">Generate .DOCX Report</button>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
